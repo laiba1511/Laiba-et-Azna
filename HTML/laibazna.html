@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Laïba & Azna 💕</title>
+  <meta name="description" content="Une page pleine de douceur et d’amitié, dédiée à Laïba et Azna." />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(180deg, #fff7fa 0%, #fdf2f8 100%);
+      color: #4b3b3b;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 { color: #b37a91; }
+
+    /* Menu flottant */
+    #floating-menu {
+      position: fixed; 
+      top: 10px; 
+      left: 50%; 
+      transform: translateX(-50%);
+      background: #fde0f0; 
+      padding: 12px 20px; 
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      z-index: 1000; 
+      display: flex; 
+      gap: 16px;
+    }
+    #floating-menu button {
+      border: none; 
+      background: #fddede; 
+      padding: 8px 14px; 
+      border-radius: 12px;
+      cursor: pointer; 
+      font-weight: bold; 
+      color: #b85d78; 
+      transition: transform 0.2s;
+    }
+    #floating-menu button:hover { transform: scale(1.1); }
+
+    .container { 
+      max-width: 800px; 
+      margin: 0 auto; 
+      padding: 24px; 
+      padding-top: 80px; /* espace pour le menu */
+    }
+
+    /* Multi-pages avec animations */
+    .multi-page {
+      display: none;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .multi-page.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Texte girly dégradé rose visible */
+    .multi-page h1, .multi-page h2, .multi-page p {
+      background: linear-gradient(90deg, #e066a0, #f28db2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Souvenirs */
+    .souvenir-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px; margin-top: 16px;
+    }
+    .souvenir {
+      background: white; border-radius: 14px; padding: 14px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.05);
+      transition: transform 0.2s ease;
+    }
+    .souvenir:hover { transform: translateY(-5px); }
+    .souvenir img, .souvenir video { width: 100%; border-radius: 10px; object-fit: cover; }
+
+    /* Citation finale */
+    .quote {
+      margin-top: 60px; font-style: italic;
+      background: #fff8fb; border-radius: 16px; padding: 18px;
+      box-shadow: 0 8px 20px rgba(255, 182, 193, 0.25); color: #a16a82;
+    }
+
+    footer { margin-top: 50px; font-size: 0.9em; color: #8a6b75; padding-bottom: 30px; }
+
+    /* Floating hearts */
+    .heart {
+      position: fixed; color: #ffb6c1; animation: float 6s linear infinite;
+      opacity: 0.6; font-size: 20px;
+    }
+    @keyframes float {
+      0% { transform: translateY(0) scale(1); opacity: 0.8; }
+      100% { transform: translateY(-100vh) scale(1.4); opacity: 0; }
+    }
+
+    /* Butterflies */
+    .butterfly {
+      position: absolute; font-size: 22px; color: #f7cfe2;
+      animation: fly 10s linear infinite;
+    }
+    @keyframes fly {
+      0% { transform: translateX(0) translateY(0); opacity: 1; }
+      100% { transform: translateX(100vw) translateY(-100vh); opacity: 0; }
+    }
+
+    /* Animation fadeIn pour cœur et prénoms */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Effet scintillant prénoms */
+    @keyframes sparkle {
+      0% { color: #b85d78; text-shadow: 0 0 4px #f5b7c4; }
+      25% { color: #ffb6c1; text-shadow: 0 0 8px #ff99cc; }
+      50% { color: #ff8fab; text-shadow: 0 0 12px #ffb6c1; }
+      75% { color: #b85d78; text-shadow: 0 0 8px #ffc0cb; }
+      100% { color: #ffb6c1; text-shadow: 0 0 4px #f5b7c4; }
+    }
+
+    .sparkle-text {
+      animation: sparkle 2s infinite ease-in-out alternate;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Menu flottant -->
+<nav id="floating-menu">
+  <button onclick="showPage('home')">🏡 Accueil</button>
+  <button onclick="showPage('souvenirs')">📸 Souvenirs</button>
+  <button onclick="showPage('moments')">💫 Nos moments</button>
+  <button onclick="showPage('message')">💌 Surprise</button>
+</nav>
+
+<div class="container">
+  <!-- Page Accueil -->
+  <section id="home" class="multi-page">
+    <h1>Laïba & Azna 💞</h1>
+    <p>Deux âmes qui se sont trouvées au bon moment, et qui ne se lâcheront plus jamais.</p>
+
+    <div class="intro-text" style="margin-top: 20px;">
+      <p>Ce n’était pas prévu, mais parfois, le destin décide mieux que nous.  
+      On s’est croisées, on a ri, on s’est comprises, et depuis, plus rien n’a été pareil.  
+      Aujourd’hui, c’est juste une évidence : nous deux, c’est pour la vie 💫</p>
+    </div>
+
+    <div style="margin-top: 20px;">
+      <img src="C:\Users\hp\Desktop\HTML\images\image3.jpg.jpg" alt="Laïba et Azna" style="width:80%; border-radius:20px; box-shadow:0 6px 16px rgba(0,0,0,0.1);">
+    </div>
+
+    <div style="margin-top: 25px; font-style: italic; color:#b85d78;">
+      “Il y a des amitiés qui brillent comme des étoiles : elles ne s’éteignent jamais, même dans le noir.”
+    </div>
+
+    <div style="margin-top:30px; font-size:1.3em; color:#b85d78; animation: fadein 2s infinite alternate;">
+      Je t’aime ma best 💖
+    </div>
+  </section>
+
+  <!-- Page Souvenirs -->
+  <section id="souvenirs" class="multi-page">
+    <h2>Nos souvenirs 📸</h2>
+    <div class="souvenir-grid">
+      <div class="souvenir"><img src="C:\Users\hp\Desktop\HTML\images\image1.jpg.jpg" alt="Souvenir 1"></div>
+      <div class="souvenir"><img src="C:\Users\hp\Desktop\HTML\images\image2.jpg.jpg" alt="Souvenir 2"></div>
+      <div class="souvenir"><video controls><source src="C:\Users\hp\Desktop\HTML\videos\video1.mp4.MP4" type="video/mp4"></video></div>
+      <div class="souvenir"><img src="C:\Users\hp\Desktop\HTML\images\image2.jpg.jpg" alt="Souvenir 3"></div>
+    </div>
+  </section>
+
+  <!-- Page Nos moments -->
+  <section id="moments" class="multi-page">
+    <h2>Nos petits moments 💫</h2>
+    <p>Des discussions qui durent des heures, des blagues nulles mais qui font rire que nous, des regards complices, et cette certitude que notre lien est unique.</p>
+  
+    <div class="moments-list" style="margin-top: 25px; text-align:left; line-height:1.6;">
+      <p>🚗 Ces soirées à deux dans la BMW, la musique à fond, les vitres baissées et le vent dans nos cheveux.</p>
+      <p>🎶 Ces trajets sans destination précise, juste pour rouler, parler, et profiter de la vibe.</p>
+      <p>💨 Ces moments où tu conduis avec ton volant à droite, et moi à côté, à rire de tout et de rien.</p>
+      <p>🌃 Ces silences où la route défile, les lumières passent, et on se comprend sans un mot.</p>
+    </div>
+
+    <div style="margin-top: 40px; text-align:left;">
+      <h3 style="color:#b85d78;">Nos petites étapes 🌷</h3>
+      <ul style="list-style:none; padding-left:0; line-height:1.8;">
+        <li>✨ <strong>Jour 1 :</strong> On a commencé à se parler pour de vrai, et on ne s’est plus lâchées.</li>
+        <li>💬 <strong>Les débuts :</strong> Des messages à 3 h du matin, des fous rires par vocal.</li>
+        <li>🚗 <strong>Nos virées :</strong> Ces trajets interminables dans ta BMW, avec Timal en fond sonore et nos confidences sur la route.</li>
+        <li>🌙 <strong>Aujourd’hui :</strong> Toujours les mêmes, juste plus proches, plus vrais, plus nous.</li>
+      </ul>
+    </div>
+
+    <div class="coeur-surprise" style="text-align:center; margin-top:40px;">
+      <button id="heartButton" style="background:none; border:none; cursor:pointer;">
+        <span id="heart" style="font-size:40px; color:#b85d78; transition: transform 0.2s;">🤍</span>
+      </button>
+      <p id="heartMessage" style="margin-top:10px; color:#b85d78; font-style:italic;"></p>
+
+      <!-- Message caché -->
+      <div id="secretMessage" style="display:none; margin-top:25px; font-size:1.2em; color:#b85d78; animation: fadeIn 1s ease-in-out;">
+        💞 Ce lien entre nous, il est rare, vrai, et incassable.  
+        Peu importe la route, on restera toujours côte à côte. 💞
+        <div class="sparkle-text" style="margin-top:10px; font-weight:bold; font-size:1.3em;">
+          ✨ Laïba & Azna ✨
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Page Message surprise -->
+  <section id="message" class="multi-page">
+    <h2>Une surprise pour toi 💌</h2>
+    <p>Chaque fois que tu reviendras ici, souviens-toi : tu es exceptionnelle et notre amitié est magique ✨</p>
+    <div style="margin-top:20px; font-size:1.2em; color:#b85d78;">💖 Merci d'être toi, Azna 💖</div>
+
+    <div style="margin-top:20px;">
+      <button id="secret-btn" style="padding:10px 16px; border-radius:12px; background:#fddede; border:none; font-weight:bold; cursor:pointer;">💌 Clique ici</button>
+      <div id="secret-msg" style="display:none; margin-top:12px; color:#b85d78; font-size:1.2em;">✨ Tu es la meilleure amie du monde et je t’aime fort, Azna ! ✨</div>
+    </div>
+  </section>
+
+  <div class="quote">“Les vraies amies ne se comptent pas, elles se reconnaissent.” — Pour toujours, <strong>Laïba & Azna</strong> 🌸</div>
+
+  <footer><p>Créé avec tout l’amour du monde, juste pour nous deux 🩷</p></footer>
+</div>
+
+<!-- Bouton Play/Pause pour la musique -->
+<div id="music-control" style="position: fixed; bottom: 20px; right: 20px; background: #fddede; padding: 10px 14px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); cursor: pointer; font-weight: bold; color: #b85d78;">
+  ▶️ Musique
+</div>
+
+<iframe id="bg-music" width="0" height="0"
+        src="https://www.youtube.com/embed/itlAwPmtITE?enablejsapi=1&loop=1&playlist=itlAwPmtITE"
+        frameborder="0"
+        allow="encrypted-media">
+</iframe>
+
+<script>
+  // --- Gestion des pages ---
+  function showPage(pageId) {
+    const pages = document.querySelectorAll('.multi-page');
+    pages.forEach(p => p.classList.remove('active'));
+    const page = document.getElementById(pageId);
+    if(page) page.classList.add('active');
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    showPage('home'); // page d'accueil visible au chargement
+  });
+
+  // --- Cœurs flottants ---
+  const createHeart = () => {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.textContent = '💖';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  };
+  setInterval(createHeart, 900);
+
+  // --- Papillons animés ---
+  const createButterfly = () => {
+    const b = document.createElement('div');
+    b.classList.add('butterfly');
+    const emojis = ['🦋','🦋','🦋','🩰','🌸','💮'];
+    b.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    b.style.left = Math.random()*100 + 'vw';
+    b.style.top = Math.random()*100 + 'vh';
+    b.style.fontSize = (16 + Math.random()*12) + 'px';
+    b.style.animationDuration = (6 + Math.random()*6) + 's';
+    document.body.appendChild(b);
+    setTimeout(() => b.remove(), 12000);
+  };
+  setInterval(createButterfly, 1500);
+
+  // --- Message secret ---
+  document.getElementById("secret-btn").addEventListener("click", () => {
+    const msg = document.getElementById("secret-msg");
+    msg.style.display = msg.style.display === "none" ? "block" : "none";
+  });
+
+  // --- Cœur interactif ---
+  document.addEventListener("DOMContentLoaded", function() {
+    const heartButton = document.getElementById('heartButton');
+    const heart = document.getElementById('heart');
+    const message = document.getElementById('heartMessage');
+    const secret = document.getElementById('secretMessage');
+    let liked = false;
+
+    heartButton.addEventListener('click', () => {
+      liked = !liked;
+      if (liked) {
+        heart.textContent = '💗';
+        heart.style.transform = 'scale(1.4)';
+        message.textContent = 'Un battement pour nous deux 💞';
+        secret.style.display = 'block';
+        secret.style.animation = 'fadeIn 1s ease-in-out';
+      } else {
+        heart.textContent = '🤍';
+        heart.style.transform = 'scale(1)';
+        message.textContent = '';
+        secret.style.display = 'none';
+      }
+    });
+  });
+
+  // --- Contrôle musique ---
+  const musicFrame = document.getElementById("bg-music");
+  const controlBtn = document.getElementById("music-control");
+  let playing = false;
+
+  controlBtn.addEventListener("click", () => {
+    const src = musicFrame.src;
+    if (!playing) {
+      musicFrame.src = src + "&autoplay=1";
+      controlBtn.textContent = "⏸️ Pause";
+    } else {
+      musicFrame.src = src.replace("&autoplay=1", "");
+      controlBtn.textContent = "▶️ Musique";
+    }
+    playing = !playing;
+  });
+</script>
+</body>
+</html>
